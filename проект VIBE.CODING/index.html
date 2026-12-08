@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f6f5b">
+  <meta name="description" content="VitaLife — оздоровительный комплекс для тренировок, отдыха и заботы о себе." data-i18n-content="metaDescription">
+  <title data-i18n="pageTitle">VitaLife — территория здоровья</title>
+  <script src="js/i18n.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/geo.js" defer></script>
+  <script src="js/staff.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="VitaLife — на главную" data-i18n-aria="logoHome">
+        <span class="logo-mark" aria-hidden="true">v</span><span>vita<span class="logo-accent">life</span></span>
+      </a>
+      <button class="location-trigger" id="location-trigger" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">📍</span><span id="current-location" data-i18n="chooseCity">Выбрать город</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" data-i18n-aria="menuOpen" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Основная навигация" data-i18n-aria="navLabel">
+        <a href="#about" data-i18n="navAbout">О комплексе</a>
+        <a href="#services" data-i18n="navServices">Услуги</a>
+        <a href="#trainers" data-i18n="navTrainers">Тренеры</a>
+        <a href="#schedule" data-i18n="navSchedule">Расписание</a>
+        <a href="#membership" data-i18n="navPrices">Цены</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+        <a class="button button-small header-cta" href="#trial" data-i18n="navBook">Записаться</a>
+        <div class="auth-controls">
+          <button class="header-auth" id="auth-trigger" type="button" aria-haspopup="dialog" data-i18n="authCta">Регистрация / Войти</button>
+          <span class="auth-greeting" id="auth-greeting" aria-live="polite" hidden></span>
+          <button class="header-auth auth-logout" id="auth-logout" type="button" data-i18n="authLogout" hidden>Выйти</button>
+        </div>
+        <label class="language-control">
+          <span class="visually-hidden" data-i18n="langLabel">Язык</span>
+          <select id="language-select" aria-label="Язык" data-i18n-aria="langLabel">
+            <option value="auto" data-i18n="langAuto">Автоматически</option>
+            <option value="ru">Русский</option><option value="en">English</option>
+            <option value="kk">Қазақша</option><option value="tr">Türkçe</option>
+            <option value="uz">O‘zbekcha</option><option value="de">Deutsch</option>
+            <option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option>
+          </select>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> <span data-i18n="heroEyebrow">Пространство для вашей энергии</span></p>
+        <h1 id="hero-title"><span data-i18n="heroTitle">VitaLife в городе</span><br><span id="hero-city" data-i18n="heroCityDefault">для вашей энергии</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Тренируйтесь, восстанавливайтесь и находите баланс в одном месте. Начните заботиться о себе с удовольствием.</p>
+        <div class="hero-actions">
+          <a class="button button-orange" href="#trial"><span data-i18n="trialButton">Пробное занятие</span> <span aria-hidden="true">↗</span></a>
+          <a class="button button-glass" href="#schedule"><span class="play-icon" aria-hidden="true">▶</span> <span data-i18n="scheduleButton">Смотреть расписание</span></a>
+        </div>
+        <div class="hero-note"><span class="hero-avatars" aria-hidden="true">●●●</span><span data-i18n="heroNote">Более 2 400 человек уже выбрали VitaLife</span></div>
+      </div>
+      <a class="hero-scroll" href="#about" aria-label="Прокрутить к разделу «О комплексе»" data-i18n-aria="scrollAbout"><span></span></a>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Светлый современный тренажёрный зал VitaLife" data-i18n-alt="aboutImageAlt">
+          <div class="photo-badge"><strong data-i18n="your">Ваше</strong><span data-i18n="timeForYou">время для себя</span><span class="badge-sparkle" aria-hidden="true">✳</span></div>
+        </div>
+        <div class="about-content reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="aboutEyebrow">VitaLife — больше, чем фитнес</span></p>
+          <h2 data-i18n="aboutTitle">Место, где забота о себе становится привычкой</h2>
+          <p class="section-copy" data-i18n="aboutCopy">Мы создали пространство, в котором легко двигаться к своим целям. Современное оборудование, команда внимательных профессионалов и атмосфера, в которую хочется возвращаться.</p>
+          <a class="text-link" href="#services"><span data-i18n="allServices">Открыть все направления</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="stats-grid reveal" aria-label="VitaLife в цифрах" data-i18n-aria="statsLabel">
+          <div class="stat"><strong data-count="12" data-suffix="">0</strong><span data-i18n="statYears">лет заботимся о здоровье</span></div>
+          <div class="stat"><strong data-count="28" data-suffix="">0</strong><span data-i18n="statTrainers">сертифицированных тренеров</span></div>
+          <div class="stat"><strong data-count="2400" data-suffix="+">0</strong><span data-i18n="statClients">довольных клиентов</span></div>
+          <div class="stat"><strong data-count="6" data-suffix="">0</strong><span data-i18n="statStudios">пространств для тренировок</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="servicesEyebrow">Выбирайте своё</span></p><h2 data-i18n="servicesTitle">Всё для движения и восстановления</h2></div>
+          <p class="section-copy" data-i18n="servicesCopy">Найдите формат, который подходит именно вам — или попробуйте что-то новое.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🏋️</span><h3 data-i18n="svcGym">Тренажёрный зал</h3><p data-i18n="svcGymText">Кардио-зона и оборудование для любых целей</p><a href="#trial" aria-label="Записаться в тренажёрный зал" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🏊</span><h3 data-i18n="svcPool">Бассейн</h3><p data-i18n="svcPoolText">25 метров для плавания и водных тренировок</p><a href="#trial" aria-label="Записаться в бассейн" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🎶</span><h3 data-i18n="svcGroup">Групповые занятия</h3><p data-i18n="svcGroupText">Энергичные классы на любой уровень подготовки</p><a href="#trial" aria-label="Записаться на групповые занятия" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🧘</span><h3 data-i18n="svcYoga">Йога и пилатес</h3><p data-i18n="svcYogaText">Гармония тела, дыхания и внутреннего баланса</p><a href="#trial" aria-label="Записаться на йогу или пилатес" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">⚡</span><h3 data-i18n="svcCrossfit">Кроссфит</h3><p data-i18n="svcCrossfitText">Функциональные тренировки для сильных духом</p><a href="#trial" aria-label="Записаться на кроссфит" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">♨️</span><h3 data-i18n="svcSpa">SPA и сауна</h3><p data-i18n="svcSpaText">Восстановление и приятная перезагрузка</p><a href="#trial" aria-label="Узнать о SPA и сауне" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">💆</span><h3 data-i18n="svcMassage">Массаж</h3><p data-i18n="svcMassageText">Профессиональный уход и расслабление</p><a href="#trial" aria-label="Записаться на массаж" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🎯</span><h3 data-i18n="svcPersonal">Персональные тренировки</h3><p data-i18n="svcPersonalText">Индивидуальный план и поддержка тренера</p><a href="#trial" aria-label="Записаться на персональную тренировку" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🥗</span><h3 data-i18n="svcNutrition">Консультация диетолога</h3><p data-i18n="svcNutritionText">Питание, которое помогает вашим целям</p><a href="#trial" aria-label="Записаться к диетологу" data-i18n-aria="bookService">↗</a></article>
+          <article class="service-card reveal"><span class="service-icon" aria-hidden="true">🧒</span><h3 data-i18n="svcKids">Детский фитнес</h3><p data-i18n="svcKidsText">Здоровая активность и радость движения</p><a href="#trial" aria-label="Записать ребёнка на фитнес" data-i18n-aria="bookService">↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trainers-section" id="trainers">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="trainersEyebrow">Команда VitaLife</span></p><h2 data-i18n="trainersTitle">Ваши тренеры — ваша поддержка</h2></div>
+          <a class="text-link desktop-link" href="#trial"><span data-i18n="meetTrainer">Познакомиться лично</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="trainers-grid" id="trainers-grid" aria-live="polite"></div>
+        <p class="trainer-demo-note" data-i18n="staffDemoDisclaimer">Персонал и достижения демонстрационные.</p>
+      </div>
+    </section>
+
+    <section class="section soft-section schedule-section" id="schedule">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="scheduleEyebrow">Планируйте с удовольствием</span></p><h2 data-i18n="scheduleTitle">Расписание занятий</h2></div>
+          <label class="filter-label"><span data-i18n="filterLabel">Направление</span>
+            <select id="schedule-filter" aria-label="Фильтр расписания по направлению" data-i18n-aria="filterAria">
+              <option value="all" data-i18n="filterAll">Все занятия</option><option value="Йога" data-i18n="filterYoga">Йога</option><option value="Силовая" data-i18n="filterStrength">Силовая</option><option value="Кардио" data-i18n="filterCardio">Кардио</option><option value="Бассейн" data-i18n="filterPool">Бассейн</option>
+            </select>
+          </label>
+        </div>
+        <div class="schedule-wrap reveal">
+          <table class="schedule-table">
+            <thead><tr><th scope="col" data-i18n="time">Время</th><th scope="col" data-i18n="dayMon">Понедельник</th><th scope="col" data-i18n="dayTue">Вторник</th><th scope="col" data-i18n="dayWed">Среда</th><th scope="col" data-i18n="dayThu">Четверг</th><th scope="col" data-i18n="dayFri">Пятница</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">08:00</th><td data-type="Йога"><span data-i18n="classYogaFlow">Йога flow</span><small><span data-i18n="coachAnna">Анна</span> · <span data-i18n="room" data-i18n-values='{"number":2}'>Зал 2</span></small></td><td data-type="Силовая"><span data-i18n="classFunctional">Функциональная</span><small><span data-i18n="coachMaxim">Максим</span> · <span data-i18n="room" data-i18n-values='{"number":1}'>Зал 1</span></small></td><td data-type="Йога"><span data-i18n="classMorningYoga">Утренняя йога</span><small><span data-i18n="coachAnna">Анна</span> · <span data-i18n="room" data-i18n-values='{"number":2}'>Зал 2</span></small></td><td data-type="Кардио"><span data-i18n="classCycle">Cycle</span><small><span data-i18n="coachDenis">Денис</span> · <span data-i18n="room" data-i18n-values='{"number":3}'>Зал 3</span></small></td><td data-type="Силовая"><span data-i18n="classStrong">Сильное тело</span><small><span data-i18n="coachMaxim">Максим</span> · <span data-i18n="room" data-i18n-values='{"number":1}'>Зал 1</span></small></td></tr>
+              <tr><th scope="row">10:00</th><td data-type="Бассейн"><span data-i18n="classAqua">Аквафитнес</span><small><span data-i18n="coachIlya">Илья</span> · <span data-i18n="poolRoom">Бассейн</span></small></td><td data-type="Йога"><span data-i18n="classPilates">Пилатес</span><small><span data-i18n="coachElena">Елена</span> · <span data-i18n="room" data-i18n-values='{"number":2}'>Зал 2</span></small></td><td data-type="Кардио"><span data-i18n="classDance">Dance mix</span><small><span data-i18n="coachOlga">Ольга</span> · <span data-i18n="room" data-i18n-values='{"number":3}'>Зал 3</span></small></td><td data-type="Бассейн"><span data-i18n="classSwimFree">Свободное плавание</span><small><span data-i18n="coachTrainer">Тренер</span> · <span data-i18n="poolRoom">Бассейн</span></small></td><td data-type="Йога"><span data-i18n="classPilates">Пилатес</span><small><span data-i18n="coachElena">Елена</span> · <span data-i18n="room" data-i18n-values='{"number":2}'>Зал 2</span></small></td></tr>
+              <tr><th scope="row">18:00</th><td data-type="Силовая"><span data-i18n="classStrengthMix">Силовой микс</span><small><span data-i18n="coachMaxim">Максим</span> · <span data-i18n="room" data-i18n-values='{"number":1}'>Зал 1</span></small></td><td data-type="Кардио"><span data-i18n="classCycle">Cycle</span><small><span data-i18n="coachDenis">Денис</span> · <span data-i18n="room" data-i18n-values='{"number":3}'>Зал 3</span></small></td><td data-type="Йога"><span data-i18n="classYogaFlow">Йога flow</span><small><span data-i18n="coachAnna">Анна</span> · <span data-i18n="room" data-i18n-values='{"number":2}'>Зал 2</span></small></td><td data-type="Силовая"><span data-i18n="classCross">Cross training</span><small><span data-i18n="coachPavel">Павел</span> · <span data-i18n="room" data-i18n-values='{"number":1}'>Зал 1</span></small></td><td data-type="Кардио"><span data-i18n="classDance">Dance mix</span><small><span data-i18n="coachOlga">Ольга</span> · <span data-i18n="room" data-i18n-values='{"number":3}'>Зал 3</span></small></td></tr>
+              <tr><th scope="row">19:30</th><td data-type="Кардио"><span data-i18n="classInterval">Интервальный тренинг</span><small><span data-i18n="coachElena">Елена</span> · <span data-i18n="room" data-i18n-values='{"number":3}'>Зал 3</span></small></td><td data-type="Бассейн"><span data-i18n="classAqua">Аквафитнес</span><small><span data-i18n="coachIlya">Илья</span> · <span data-i18n="poolRoom">Бассейн</span></small></td><td data-type="Силовая"><span data-i18n="classCross">Cross training</span><small><span data-i18n="coachPavel">Павел</span> · <span data-i18n="room" data-i18n-values='{"number":1}'>Зал 1</span></small></td><td data-type="Йога"><span data-i18n="classBackYoga">Йога для спины</span><small><span data-i18n="coachAnna">Анна</span> · <span data-i18n="room" data-i18n-values='{"number":2}'>Зал 2</span></small></td><td data-type="Бассейн"><span data-i18n="classSwim">Плавание</span><small><span data-i18n="coachIlya">Илья</span> · <span data-i18n="poolRoom">Бассейн</span></small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="schedule-note" data-i18n="scheduleNote">* Расписание может меняться. Уточняйте доступность занятий у администратора.</p>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="membership">
+      <div class="container">
+        <div class="section-heading centered-heading reveal"><div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="pricingEyebrow">Выберите свой ритм</span></p><h2 data-i18n="pricingTitle">Абонементы и цены</h2><p class="section-copy" data-i18n="pricingCopy">Всё необходимое для хорошего самочувствия — в одном абонементе.</p></div></div>
+        <div class="pricing-grid">
+          <article class="price-card reveal"><p class="plan-name" data-i18n="planBasic">Базовый</p><p class="plan-description" data-i18n="planBasicDesc">Для самостоятельных тренировок</p><p class="price" data-price-usd="39">3 900 <span>₽ / месяц</span></p><ul><li data-i18n="featureGym">Тренажёрный зал</li><li data-i18n="featureCardio">Кардио-зона</li><li data-i18n="featureIntro">Вводная тренировка</li><li class="muted-feature" data-i18n="featurePoolGroup">Бассейн и групповые занятия</li></ul><a href="#trial" class="button button-outline" data-i18n="choosePlan">Выбрать тариф</a></article>
+          <article class="price-card price-featured reveal"><span class="popular-label" data-i18n="popular">ПОПУЛЯРНЫЙ</span><p class="plan-name" data-i18n="planStandard">Стандарт</p><p class="plan-description" data-i18n="planStandardDesc">Баланс тренировок и отдыха</p><p class="price" data-price-usd="69">6 900 <span>₽ / месяц</span></p><ul><li data-i18n="featureGymAny">Тренажёрный зал без ограничений</li><li data-i18n="featurePoolSauna">Бассейн и сауна</li><li data-i18n="featureAllGroups">Все групповые занятия</li><li data-i18n="featureOneSession">1 персональная тренировка</li></ul><a href="#trial" class="button button-orange"><span data-i18n="choosePlan">Выбрать тариф</span> <span aria-hidden="true">↗</span></a></article>
+          <article class="price-card reveal"><p class="plan-name" data-i18n="planPremium">Премиум</p><p class="plan-description" data-i18n="planPremiumDesc">Максимум заботы о себе</p><p class="price" data-price-usd="119">11 900 <span>₽ / месяц</span></p><ul><li data-i18n="featureStandard">Все возможности «Стандарт»</li><li data-i18n="featureFourSessions">4 персональные тренировки</li><li data-i18n="featureMassage">Массаж — 1 сеанс в месяц</li><li data-i18n="featureGuest">Гостевой визит для друга</li></ul><a href="#trial" class="button button-outline" data-i18n="choosePlan">Выбрать тариф</a></article>
+        </div>
+        <p class="pricing-footnote"><span data-i18n="pricingFoot">Для новых гостей первое посещение — бесплатно. </span><a href="#trial" data-i18n="pricingLink">Запишитесь на пробное занятие →</a></p>
+      </div>
+    </section>
+
+    <section class="section soft-section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="galleryEyebrow">Загляните внутрь</span></p><h2 data-i18n="galleryTitle">Пространство VitaLife</h2></div><p class="section-copy" data-i18n="galleryCopy">Светлые залы, современное оборудование и место, где комфортно быть собой.</p></div>
+        <div class="gallery-grid">
+          <button class="gallery-item gallery-large reveal" type="button" data-full="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1600&amp;q=90" aria-label="Увеличить фото тренажёрного зала" data-i18n-aria="enlargeGym"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Просторный тренажёрный зал с современным оборудованием" data-i18n-alt="gymAlt"></button>
+          <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&amp;fit=crop&amp;w=1600&amp;q=90" aria-label="Увеличить фото занятия йогой" data-i18n-aria="enlargeYoga"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Занятие йогой в светлой студии" data-i18n-alt="yogaAlt"></button>
+          <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&amp;fit=crop&amp;w=1600&amp;q=90" aria-label="Увеличить фото бассейна" data-i18n-aria="enlargePool"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Бассейн оздоровительного комплекса" data-i18n-alt="poolAlt"></button>
+          <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&amp;fit=crop&amp;w=1600&amp;q=90" aria-label="Увеличить фото тренировки" data-i18n-aria="enlargeWorkout"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Тренировка в зале групповых занятий" data-i18n-alt="workoutAlt"></button>
+          <button class="gallery-item gallery-wide reveal" type="button" data-full="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1600&amp;q=90" aria-label="Увеличить фото зоны отдыха" data-i18n-aria="enlargeSpa"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Уютная зона отдыха и восстановления" data-i18n-alt="spaAlt"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials-section" id="reviews">
+      <div class="container testimonials-container">
+        <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="reviewsEyebrow">Истории наших гостей</span></p><h2 data-i18n="reviewsTitle">Хорошее самочувствие говорит само за себя</h2></div><div class="slider-controls"><button type="button" class="slider-button" id="review-prev" aria-label="Предыдущий отзыв" data-i18n-aria="previousReview">←</button><button type="button" class="slider-button" id="review-next" aria-label="Следующий отзыв" data-i18n-aria="nextReview">→</button></div></div>
+        <div class="review-slider reveal" aria-live="polite">
+          <article class="review-slide is-active"><div class="review-stars" aria-label="5 из 5 звёзд" data-i18n-aria="stars">★★★★★</div><blockquote data-i18n="reviewOne">«В VitaLife я наконец нашла баланс: тренировки заряжают, а бассейн и сауна помогают восстановиться. Очень тёплая атмосфера и классные специалисты!»</blockquote><div class="review-author"><span class="review-avatar" data-i18n="reviewInitialOne">М</span><span><strong data-i18n="reviewAuthorOne">Мария Кузнецова</strong><small data-i18n="memberTwoYears">С нами 2 года</small></span></div></article>
+          <article class="review-slide"><div class="review-stars" aria-label="5 из 5 звёзд" data-i18n-aria="stars">★★★★★</div><blockquote data-i18n="reviewTwo">«Тренер помог составить программу, и я впервые занимаюсь регулярно без ощущения, что заставляю себя. Удобное расписание и отличный зал.»</blockquote><div class="review-author"><span class="review-avatar avatar-orange" data-i18n="reviewInitialTwo">А</span><span><strong data-i18n="reviewAuthorTwo">Алексей Смирнов</strong><small data-i18n="memberOneYear">С нами 1 год</small></span></div></article>
+          <article class="review-slide"><div class="review-stars" aria-label="5 из 5 звёзд" data-i18n-aria="stars">★★★★★</div><blockquote data-i18n="reviewThree">«Хожу на йогу и пилатес, а дочка — на детский фитнес. Здесь действительно думают о людях, и каждый визит становится маленьким праздником.»</blockquote><div class="review-author"><span class="review-avatar avatar-violet" data-i18n="reviewInitialThree">О</span><span><strong data-i18n="reviewAuthorThree">Ольга Белова</strong><small data-i18n="memberEightMonths">С нами 8 месяцев</small></span></div></article>
+        </div>
+        <div class="slider-dots" id="review-dots" aria-label="Выбрать отзыв" data-i18n-aria="selectReview"></div>
+      </div>
+    </section>
+
+    <section class="section trial-section" id="trial">
+      <div class="container trial-grid">
+        <div class="trial-copy reveal"><p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> <span data-i18n="trialEyebrow">Первый шаг — за вами</span></p><h2 data-i18n="trialTitle">Попробуйте VitaLife бесплатно</h2><p data-i18n="trialCopy">Оставьте заявку, и наш администратор поможет выбрать удобное время и ответит на вопросы.</p><div class="trial-perk"><span aria-hidden="true">✓</span> <span data-i18n="trialPerkOne">Без оплаты и обязательств</span></div><div class="trial-perk"><span aria-hidden="true">✓</span> <span data-i18n="trialPerkTwo">Знакомство с тренером и залом</span></div></div>
+        <form class="trial-form reveal" id="trial-form" novalidate>
+          <h3 data-i18n="trialFormTitle">Записаться на пробное занятие</h3>
+          <p data-i18n="trialFormCopy">Заполните форму — мы свяжемся с вами</p>
+          <div class="form-location" id="form-location"><span data-i18n="branch">Филиал:</span> <span id="form-city" data-i18n="chooseCity">выберите город</span>, <span id="form-country" data-i18n="chooseCountry">выберите страну</span></div>
+          <input type="hidden" name="country" id="form-country-value">
+          <input type="hidden" name="city" id="form-city-value">
+          <div class="form-row"><label for="name" data-i18n="yourName">Ваше имя</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Анна" data-i18n-placeholder="namePlaceholder" required minlength="2"><span class="field-error" aria-live="polite"></span></div>
+          <div class="form-row"><label for="phone" data-i18n="phone">Номер телефона</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-i18n-placeholder="phonePlaceholder" required><span class="field-error" aria-live="polite"></span></div>
+          <div class="form-grid">
+            <div class="form-row"><label for="direction" data-i18n="direction">Направление</label><select id="direction" name="direction" required><option value="" data-i18n="selectOption">Выберите</option><option value="gym" data-i18n="directionGym">Тренажёрный зал</option><option value="pool" data-i18n="directionPool">Бассейн</option><option value="yoga" data-i18n="directionYoga">Йога и пилатес</option><option value="group" data-i18n="directionGroup">Групповые занятия</option><option value="kids" data-i18n="directionKids">Детский фитнес</option><option value="advice" data-i18n="directionAdvice">Хочу совет</option></select><span class="field-error" aria-live="polite"></span></div>
+            <div class="form-row"><label for="date" data-i18n="convenientDate">Удобная дата</label><input id="date" name="date" type="date" required><span class="field-error" aria-live="polite"></span></div>
+          </div>
+          <div class="form-row"><label for="comment"><span data-i18n="comment">Комментарий</span> <span data-i18n="optional">(необязательно)</span></label><textarea id="comment" name="comment" rows="2" placeholder="Удобное время или ваши пожелания" data-i18n-placeholder="commentPlaceholder"></textarea></div>
+          <button class="button button-orange form-submit" type="submit"><span data-i18n="submitTrial">Записаться на занятие</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-privacy" data-i18n="privacy">Нажимая на кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+          <p class="form-success" id="form-success" role="status" hidden data-i18n="formSuccess">Спасибо! Заявка принята. Мы скоро с вами свяжемся.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="faqEyebrow">Всё просто</span></p><h2 data-i18n="faqTitle">Частые вопросы</h2><p class="section-copy" data-i18n="faqCopy">Не нашли ответ? Позвоните нам — с удовольствием поможем.</p><a class="text-link" id="faq-phone" href="tel:+74951234567">+7 (495) 123-45-67 <span aria-hidden="true">→</span></a></div>
+        <div class="faq-list reveal">
+          <details><summary><span data-i18n="faqQ1">Что взять с собой на первое занятие?</span><span aria-hidden="true">+</span></summary><p data-i18n="faqA1">Возьмите удобную спортивную форму, чистую обувь и бутылку воды. Для бассейна понадобятся купальник или плавки, шапочка и сланцы. Полотенце выдадим на месте.</p></details>
+          <details><summary><span data-i18n="faqQ2">Можно ли прийти без записи?</span><span aria-hidden="true">+</span></summary><p data-i18n="faqA2">В тренажёрный зал можно прийти в часы работы клуба. На групповые занятия и персональные тренировки лучше записаться заранее — так мы гарантируем для вас место.</p></details>
+          <details><summary><span data-i18n="faqQ3">Есть ли пробное занятие?</span><span aria-hidden="true">+</span></summary><p data-i18n="faqA3">Да! Первое посещение комплекса бесплатно. Оставьте заявку на сайте или позвоните нам, чтобы выбрать направление и удобное время.</p></details>
+          <details><summary><span data-i18n="faqQ4">Подойдут ли занятия новичкам?</span><span aria-hidden="true">+</span></summary><p data-i18n="faqA4">Конечно. Тренеры подберут комфортный уровень нагрузки и помогут освоиться. Для начала можно записаться на вводную тренировку.</p></details>
+          <details><summary><span data-i18n="faqQ5">Как заморозить абонемент?</span><span aria-hidden="true">+</span></summary><p data-i18n="faqA5">В абонементах «Стандарт» и «Премиум» доступна бесплатная заморозка. Условия и количество дней зависят от срока абонемента — уточните детали у администратора.</p></details>
+          <details><summary><span data-i18n="faqQ6">Есть ли парковка рядом с клубом?</span><span aria-hidden="true">+</span></summary><p data-i18n="faqA6">У большинства филиалов есть парковка или удобный доступ к общественному транспорту. Точную схему проезда для выбранного города подскажет администратор.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-section soft-section" id="contacts">
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="contactsEyebrow">Будем рады встрече</span></p><h2 data-i18n="contactsTitle">Как нас найти</h2></div></div>
+        <div class="contacts-grid">
+          <div class="contact-details reveal">
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">⌖</span><div><h3 data-i18n="branchAddress">Адрес филиала</h3><p id="branch-address" data-i18n="chooseMapCity">Выберите город, чтобы увидеть адрес филиала.</p></div></div>
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">◷</span><div><h3 data-i18n="openingHours">График работы</h3><p id="branch-hours" data-i18n="hoursOne">Пн–Пт: 06:30–23:00<br>Сб–Вс: 08:00–22:00</p></div></div>
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">☎</span><div><h3 data-i18n="contactUs">Свяжитесь с нами</h3><p><a id="branch-phone" href="tel:+74951234567">+7 (495) 123-45-67</a><br><a id="branch-email" href="mailto:hello@vitalife.ru">hello@vitalife.ru</a></p></div></div>
+            <div class="social-links"><a href="https://vk.com/" aria-label="VitaLife во ВКонтакте" data-i18n-aria="socialVk">vk</a><a href="https://t.me/" aria-label="VitaLife в Telegram" data-i18n-aria="socialTelegram">tg</a><a href="https://youtube.com/" aria-label="VitaLife на YouTube" data-i18n-aria="socialYoutube">▶</a></div>
+          </div>
+          <div class="map-card reveal">
+            <div id="branch-map" class="branch-map" role="application" aria-label="Интерактивная карта филиала VitaLife" data-i18n-aria="mapAria"></div>
+            <div class="map-placeholder" id="map-placeholder" data-i18n="chooseMapCity">Выберите город, чтобы увидеть карту филиала.</div>
+            <div class="map-loading" id="map-loading" hidden><span class="spinner" aria-hidden="true"></span><span data-i18n="loadingMap">Загружаем карту…</span></div>
+            <div class="map-fallback" id="map-fallback" hidden><span data-i18n="mapUnavailable">Карта сейчас недоступна. </span><a id="map-fallback-link" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer" data-i18n="openMapAddress">Открыть адрес на карте</a></div>
+            <p class="map-location-status" id="map-location-status" role="status" hidden></p>
+            <div class="map-actions"><button class="map-action" type="button" id="locate-me" data-i18n="locateMe">◎ Определить моё местоположение</button><a class="map-action" id="route-link" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer" data-i18n="buildRoute">Построить маршрут ↗</a></div>
+            <a class="map-caption" id="map-caption" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer"><span data-i18n="openMap">Открыть карту</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="logo logo-light" href="#top" aria-label="VitaLife — на главную" data-i18n-aria="logoHome"><span class="logo-mark" aria-hidden="true">v</span><span>vita<span class="logo-accent">life</span></span></a><p data-i18n="footerMotto">Здоровье — это ваш стиль жизни.<br>Начните его в VitaLife.</p></div>
+      <div class="footer-column"><h3 data-i18n="footerNav">Навигация</h3><a href="#about" data-i18n="navAbout">О комплексе</a><a href="#services" data-i18n="navServices">Услуги</a><a href="#trainers" data-i18n="navTrainers">Тренеры</a><a href="#schedule" data-i18n="navSchedule">Расписание</a></div>
+      <div class="footer-column"><h3 data-i18n="footerInfo">Информация</h3><a href="#membership" data-i18n="pricingTitle">Абонементы</a><a href="#gallery" data-i18n="galleryTitle">Галерея</a><a href="#reviews" data-i18n="reviewsEyebrow">Отзывы</a><a href="#faq" data-i18n="faqTitle">Вопросы и ответы</a></div>
+      <div class="footer-column footer-contact"><h3 data-i18n="footerContact">Мы на связи</h3><a href="tel:+74951234567">+7 (495) 123-45-67</a><a href="mailto:hello@vitalife.ru">hello@vitalife.ru</a><p data-i18n="footerAddressDefault">Москва, ул. Зелёная, 18</p><a href="#trial" class="footer-cta" data-i18n="footerBook">Записаться на пробное →</a></div>
+    </div>
+    <div class="container footer-bottom"><span data-i18n="copyright">© 2026 VitaLife. Все права защищены.</span><a href="#top" data-i18n="privacyLink">Политика конфиденциальности</a><span><span data-i18n="footerMade">Сделано с заботой о вас</span> <span class="heart">♥</span></span></div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх" data-i18n-aria="backTop">↑</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" data-i18n-aria="lightboxLabel" hidden><button class="lightbox-close" type="button" aria-label="Закрыть фотографию" data-i18n-aria="closePhoto">×</button><img src="" alt=""></div>
+  <div class="location-modal" id="location-modal" role="dialog" aria-modal="true" aria-labelledby="location-title" hidden>
+    <div class="location-dialog">
+      <button class="location-close" id="location-close" type="button" aria-label="Закрыть окно выбора города" data-i18n-aria="closeLocation">×</button>
+      <div class="location-modal-icon" aria-hidden="true">⌖</div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="locationEyebrow">Ваш VitaLife рядом</span></p>
+      <h2 id="location-title" data-i18n="locationTitle">Где вы живёте?</h2>
+      <p class="location-intro" data-i18n="locationIntro">Выберите страну и город — покажем адрес вашего филиала, карту и цены.</p>
+      <form id="location-form" novalidate>
+        <div class="location-field">
+          <label for="country-search" data-i18n="country">Страна</label>
+          <input id="country-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-options" placeholder="Начните вводить страну…" data-i18n-placeholder="countryPlaceholder" autocomplete="off">
+          <div class="location-options" id="country-options" role="listbox" hidden></div>
+        </div>
+        <div class="location-field">
+          <label for="city-search" data-i18n="city">Город</label>
+          <input id="city-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-options" placeholder="Сначала выберите страну" data-i18n-placeholder="chooseCountryFirst" autocomplete="off" disabled>
+          <div class="location-options" id="city-options" role="listbox" hidden></div>
+        </div>
+        <p class="location-message" id="location-message" role="status" aria-live="polite">Загружаем список стран…</p>
+        <button class="button button-orange location-submit" id="location-submit" type="submit" disabled><span data-i18n="showBranch">Показать мой филиал</span> <span aria-hidden="true">↗</span></button>
+      </form>
+      <button class="location-geolocate" id="location-geolocate" type="button" data-i18n="locateDialog">◎ Определить моё местоположение</button>
+    </div>
+  </div>
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="auth-dialog">
+      <button class="auth-close" id="auth-close" type="button" aria-label="Закрыть окно регистрации" data-i18n-aria="authClose">×</button>
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="authIntro">Подтвердите номер телефона одноразовым кодом из СМС.</span></p>
+      <h2 id="auth-title" data-i18n="authTitle">Создайте аккаунт VitaLife</h2>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite" hidden></p>
+      <p class="auth-demo-note" id="auth-demo-note" data-i18n="authDemoNote" hidden>Демо-режим: код 123456</p>
+      <form class="auth-form" id="auth-registration-form" novalidate>
+        <div class="form-row">
+          <label for="auth-name" data-i18n="authName">Имя и фамилия</label>
+          <input id="auth-name" name="name" type="text" autocomplete="name" minlength="2" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="form-row">
+          <label for="auth-phone" data-i18n="authPhone">Номер телефона</label>
+          <input id="auth-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" data-i18n-placeholder="phonePlaceholder" maxlength="20" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="auth-consent-row">
+          <input id="auth-consent" name="consent" type="checkbox" required>
+          <label for="auth-consent" data-i18n="authConsent">Я согласен(на) на обработку персональных данных.</label>
+        </div>
+        <p class="field-error auth-consent-error" id="auth-consent-error" aria-live="polite"></p>
+        <button class="button button-orange auth-submit" id="auth-send" type="submit" data-i18n="authGetCode">Получить код</button>
+      </form>
+      <form class="auth-form" id="auth-code-form" novalidate hidden>
+        <h3 data-i18n="authCodeTitle">Подтвердите телефон</h3>
+        <p data-i18n="authCodePrompt">Введите 6-значный код из СМС.</p>
+        <div class="form-row">
+          <label for="auth-code" data-i18n="authCodeLabel">Код из СМС</label>
+          <input id="auth-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <button class="button button-orange auth-submit" id="auth-verify" type="submit" data-i18n="authVerify">Подтвердить код</button>
+        <button class="auth-resend" id="auth-resend" type="button" disabled data-i18n="authResend">Отправить код повторно</button>
+        <button class="auth-resend auth-change-phone" id="auth-change-phone" type="button" data-i18n="authChangePhone">Изменить номер телефона</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

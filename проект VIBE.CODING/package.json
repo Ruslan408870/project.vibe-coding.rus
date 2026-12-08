@@ -1,0 +1,7 @@
+{
+  "name": "project-vibe-coding-rus",
+  "version": "1.0.0",
+  "description": "VitaLife: сайт оздоровительного комплекса с выбором страны и города",
+  "private": true,
+  "scripts": { "dev": "npx serve ." }
+}
